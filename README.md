@@ -77,7 +77,7 @@ Production builds (`npm run build` and the live demo) strip debug hooks. Debug h
 
 ## Tests
 
-`make check` runs the TypeScript check, 766 unit tests, the movement replays against the original logs, deterministic bot playthroughs of all three stages on every difficulty, reachability checks for every gate and secret, a production build and the dist guard. The simulation is deterministic, so bot results are pinned to the tick.
+`make check` runs the TypeScript check, 768 unit tests, the movement replays against the original logs, deterministic bot playthroughs of all three stages on every difficulty, reachability checks for every gate and secret, a production build and the dist guard. The simulation is deterministic, so bot results are pinned to the tick.
 
 ## How it was built
 

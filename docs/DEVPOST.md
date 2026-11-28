@@ -44,7 +44,7 @@ Kiro drove the specs, steering, hooks, and parallel build rounds:
 
 - 1996 movement physics restored and verified frame by frame against the original. We do not claim anything beyond what we measured.
 - A complete game with three stages, three bosses and three endings that runs at 60 fps in a browser.
-- A deterministic simulation. Bots play every stage on every difficulty as part of `make check`, along with 766 unit tests.
+- A deterministic simulation. Bots play every stage on every difficulty as part of `make check`, along with 768 unit tests.
 
 ## What we learned
 
