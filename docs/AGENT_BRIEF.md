@@ -1,6 +1,6 @@
 # REANIMATOR 재개 안내
 
-▶ NEXT SESSION: **Kiroween 2026 Devpost + Bonus Blog Prize 등록 완료**(`https://devpost.com/software/reanimator`, `SUBMITTED`, 블로그 `https://men16922.github.io/articles/reanimator`). 기술·배포·블로그 완료(`make check` 768/768, `reference-holdout` 4/4, `smoke-local` 30/30, CloudFront `0201384cec3e462eed79d3dbc74f692a`, `men16922.github.io` `4c3002f`). 남은 **사용자 직접 수행/선택 항목**: (1) 라이브 URL(`https://dlr55kf9v2hn7.cloudfront.net`) 사람 플레이(G5) 및 Safari/Firefox 수동 확인, (2) 선택 Social Blitz(`#KiroweenHackathon26` — 초안 `bonus_prize_drafts.md`). 마감(`2026-12-04 14:00 PT`) 이후 저장소·영상·배포·블로그 변경 금지. 계획 [NEXT_PLAN](NEXT_PLAN.md).
+▶ NEXT SESSION: **2026-12-01 제출 문구 정정·Devpost 반영·모바일 터치/WebView 배포 완료**(`main` `34e6910`, 라이브 재배포, Devpost `SUBMITTED` 유지). 남은 사용자 항목: YouTube 제목·설명란(`docs/SUBMISSION_REVIEW_2026-12-01.md` §5), 실제 폰 터치 플레이, 데스크톱 G5 체크리스트(§6). 마감 `2026-12-05 07:00 KST` 이후 동결. 계획 [NEXT_PLAN](NEXT_PLAN.md).
 
 ## 한 줄 요약
 

@@ -14,9 +14,8 @@
 - [x] Bonus Blog Prize 한영 아티클 발행(`men16922.github.io` `4c3002f`, `https://men16922.github.io/articles/reanimator`) 및 Devpost `Additional info` 등록·저장 확인(`SUBMITTED` 유지).
 - [ ] 선택(사용자): Social Blitz Prize(`#KiroweenHackathon26`) 게시 후 Devpost 링크 추가(`bonus_prize_drafts.md` 초안 참고).
 
-- [ ] (사용자) Devpost 설명란 `766 unit tests`→768 수정, 트레일러에 Kiro spec/hook/steering 화면 포함 여부 확인(없으면 짧은 컷 추가·재업로드 검토), 로컬 커밋 `062172f` 푸시 승인.
-
 - [ ] (사용자, 2026-12-05 07:00 KST 전) `docs/SUBMISSION_REVIEW_2026-12-01.md` YouTube 제목·설명란을 §5 문안으로 수정(Devpost·푸시·재배포는 2026-12-01 완료), 새 트레일러 업로드는 선택, §6 사람 플레이 체크리스트 수행.
+- [ ] (사용자) 실제 폰으로 라이브 URL 터치 플레이(조작감·버튼 크기·성능), 첫 전투 난이도 판단(완화 여부 결정).
 
 ## 참고/선택 백로그 (필요 시 마감 이후 포크에서)
 

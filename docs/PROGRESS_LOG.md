@@ -2,6 +2,22 @@
 
 R20~R15와 이전 항목은 [archive/progress-2026-11.md](archive/progress-2026-11.md), R3까지의 전체 기록(몬스터·지형, 보스, 오디오, 통합 병합 상세)은 [archive/PROGRESS_LOG_through_R3.md](archive/PROGRESS_LOG_through_R3.md).
 
+## 2026-12-01 — 제출 범위 문구 정정, Devpost 반영, 모바일 터치·WebView 배포
+
+- Status: `main` `34e6910` push, CloudFront 재배포(라이브 `index.html` MD5 = 로컬 `dist/`), Devpost 태그라인·본문·Lab 캡션·모바일 안내 수정(`SUBMITTED` 유지).
+- Changed: Lab(`motion.ts`)과 3D 본편(`motion3d.ts`) 구분 문구(README·`index.html`·reel/demo·JUDGES·DEVPOST·트레일러 카드, 로컬 트레일러 재조립 미업로드). `sealed-files-guard` hook이 대상 경로만 검사. `src/ui/touch.ts` 트윈스틱 터치 패드(JUMP·DASH 상시, USE/CTR/SCAN 상황별, HUD 무기·LIGHT 탭), 터치 기기 화면 채움(16:10~2.2:1)·1x 밀도·Aim assist 기본 on, 가로 요청·세로 회전 안내·자동 일시정지. `mobile/` Capacitor 9 WebView 셸(Android `sensorLandscape`·몰입, iOS 가로 전용). 기록 `docs/SUBMISSION_REVIEW_2026-12-01.md`.
+- Verified: `make check` exit 0(768/768, dist-guard 56 files). Playwright Chrome(소리 0, 강제 터치 914×411): 이동·점프·사격·일시정지·상황별 버튼·HUD 무기 탭. Android API 36 에뮬레이터(`-no-audio`): APK 가로 실행·스틱 이동(이전 레이아웃 기준, 최종 APK는 미실행). Devpost 공개 페이지 문구 확인.
+- Blockers: 없음.
+- Next: (사용자) 실제 폰 플레이, YouTube 제목·설명란 수정, 데스크톱 G5 체크리스트. 미검증: 실제 폰·iOS 빌드·첫 전투 난이도(대기 시 34 s 사망 관찰).
+
+## 2026-11-29 — 심사 기준 대비 제출물 점검: 훅 이식성·테스트 수 정합화
+
+- Status: Devpost 제출 상태 유지(`SUBMITTED`). 심사자 안내(Kiro 증거·키 노출·영상) 기준 저장소 점검 완료, 로컬 커밋 `062172f`(푸시 없음).
+- Changed: `.kiro/hooks/engine-gate-on-save.json` 절대경로(`/Users/...`)를 `git rev-parse --show-toplevel` 기준으로 교체(클론 환경에서도 동작). `README.md`·`docs/DEVPOST.md`·`docs/JUDGES.md` 테스트 수 766→768.
+- Verified: `make check` exit 0(`dist-guard` 56 files `20,780,733 B`). `.kiro/`(spec 5·steering 8·hook 1) 추적 및 gitignore 제외 확인. `.mcp.json`·`.env` 미추적, 전체 이력에 Meshy 키 없음. 빌드가 바꾼 `meshy-assets.json` 타임스탬프는 되돌림.
+- Blockers: 없음.
+- Next: (사용자) Devpost 설명란의 `766`을 768로 수정, 트레일러에 spec/hook/steering 화면이 있는지 확인(없으면 5~10초 컷 추가·재업로드 검토), 푸시 승인, G5 사람 플레이.
+
 ## 2026-11-22 — Bonus Blog Prize 한영 아티클 발행 및 Devpost 등록 완료
 
 - Status: Kiroween 2026 Bonus Blog Prize 아티클 공개·배포 및 Devpost 등록 완료(`SUBMITTED`, `5/5 steps done` 유지). `Kiroween2026` 코드 변경 없음(HEAD `cb6ceb4` `origin/main` 반영 상태).
