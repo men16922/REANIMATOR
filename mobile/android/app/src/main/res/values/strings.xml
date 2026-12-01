@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">REANIMATOR</string>
+    <string name="title_activity_main">REANIMATOR</string>
+    <string name="package_name">com.men16922.reanimator</string>
+    <string name="custom_url_scheme">com.men16922.reanimator</string>
+</resources>

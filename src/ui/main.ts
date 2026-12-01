@@ -378,7 +378,7 @@ function show(m: Mode): void {
   ui.pause.hidden = m !== 'paused';
   ui.result.hidden = m !== 'result';
   ui.hud.hidden = m === 'title' || m === 'showcase';
-  touch.setVisible(m === 'playing');
+  touch.setVisible(m === 'playing' && !introActive);
   $('demo-badge').hidden = !(m === 'playing' && demoStop);
   if (m !== 'showcase') $('showcase-caption').hidden = true;
   ui.revived.hidden = true;
@@ -1275,6 +1275,8 @@ function frame(t: number): void {
 }
 
 function frameBody(t: number): void {
+  // The pad hides under the opening cinematic (a tap skips it) and returns when play starts.
+  touch.setVisible(mode === 'playing' && !introActive);
   const startNow = readPad().start;
   if (risingEdge(padStartPrev, startNow)) {
     if (mode === 'playing') {
@@ -1647,6 +1649,11 @@ if (touchMode) {
     saveTutorial();
     syncTutorialButton();
   });
+  // Title chrome names the input you actually have.
+  const hl = document.querySelector('#title .hint-line');
+  if (hl) hl.textContent = 'Tap to choose · touch controls or a gamepad';
+  const cb = document.querySelector('#title .credit-badge');
+  if (cb) cb.textContent = 'WEBGL2 · TOUCH / GAMEPAD';
   const hint = document.createElement('div');
   hint.id = 'rotate-hint';
   hint.innerHTML = '<b>Rotate your device</b><span>REANIMATOR plays in landscape.</span>';
