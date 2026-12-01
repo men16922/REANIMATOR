@@ -3,9 +3,12 @@
 // has no DOM access so node tests can cover it; createTouchControls() is the browser half.
 //
 // Layout (landscape): left thumb is a floating move stick (push up = jump, down = drop through a grate); right thumb
-// is a floating aim stick that fires once pushed past FIRE_MAG; buttons sit above the right stick; pause is top centre.
+// is a floating aim stick that fires once pushed past FIRE_MAG. Only JUMP and DASH are always on screen; USE, CTR and
+// SCAN appear when there is something to use, counter or scan (touchContext). Weapons and the headlamp are tapped
+// on the HUD itself. Pause sits top left.
 
 import { emptyPadIntent, type PadIntent } from '../game3d/gamepad.ts';
+import type { WorldState3D } from '../game3d/world3d.ts';
 import type { Hint } from './flow.ts';
 
 export const STICK_DEADZONE = 0.22;
@@ -105,12 +108,14 @@ export function mergePad(a: PadIntent, b: PadIntent): PadIntent {
 
 const TOUCH_KEYS: Record<string, string> = {
   A: 'L-STICK', D: 'L-STICK', SPACE: 'L-STICK ↑', MOUSE: 'R-STICK', LMB: 'R-STICK', SHIFT: 'DASH', X: 'CTR', Z: 'SCAN',
-  F: 'USE', S: 'L-STICK ↓', E: 'LIGHT', Q: 'WPN', '1': 'WPN', '2': 'WPN', '3': 'WPN', '4': 'WPN', '5': 'WPN', '6': 'WPN',
+  F: 'USE', S: 'L-STICK ↓', E: 'TAP LIGHT', Q: 'TAP WEAPON', '1': 'TAP WEAPON', '2': 'TAP WEAPON', '3': 'TAP WEAPON', '4': 'TAP WEAPON', '5': 'TAP WEAPON', '6': 'TAP WEAPON',
 };
 
 const TOUCH_TEXT: [RegExp, string][] = [
   [/^JUMP$/, 'JUMP: push the left stick up, or tap JUMP'],
   [/^RUN$/, 'RUN: drag the left stick'],
+  [/^SWITCH WEAPON$/, 'SWITCH WEAPON: tap a weapon at the top'],
+  [/^TOGGLE HEADLAMP$/, 'HEADLAMP: tap LIGHT at the top'],
   [/AIM WITH THE MOUSE, FIRE WITH LMB/, 'AIM AND FIRE: push the right stick'],
   [/hold S and press Shift on the ground/, 'hold the left stick down and tap DASH on the ground'],
   [/press X/g, 'tap CTR'],
@@ -147,8 +152,43 @@ function capture(el: Element, id: number): void {
   }
 }
 
+export interface TouchContext {
+  /** Something to press USE on: save station, unread map terminal, locked console, unflipped switch, stage exit. */
+  use: boolean;
+  /** A foe (or the Warden) is winding up close enough to counter. */
+  counter: boolean;
+  /** An unbroken breakable or sealed hatch is nearby, so a scan pulse is worth it. */
+  scan: boolean;
+}
+
+/** Read-only look at the world to decide which contextual buttons to show. Never writes to `w`. */
+export function touchContext(w: WorldState3D): TouchContext {
+  const p = w.player.body;
+  const near = (x: number, y: number, r: number): boolean => Math.hypot(p.x - x, p.y - y) <= r;
+  let use = w.level.saveStations.some((st) => near(st.x, st.y, st.radius + 0.6));
+  use ||= w.level.mapStations.some((ms) => !w.mapRevealed.includes(ms.sector) && near(ms.x, ms.y, ms.radius + 0.6));
+  use ||= !w.consoleUnlocked && near(w.level.consolePos.x, w.level.consolePos.y, w.level.consolePos.radius + 0.6);
+  use ||= w.level.switches.some((sp) => !w.switches.find((x) => x.id === sp.id)?.on && Math.hypot(p.x - sp.x, p.y + 0.9 - sp.y) <= 2.2);
+  use ||= !!w.level.stage && near(w.level.exitPos.x, w.level.exitPos.y, w.level.exitPos.radius + 0.6);
+  const counter = w.enemies.some(
+    (e) => e.alive && e.state === 'windup' && (e.kind === 'warden' ? Math.abs(e.x - p.x) < 14 : Math.abs(e.x - p.x) < 6 && Math.abs(e.y - p.y) < 2.5),
+  );
+  const scan = w.level.solids.some(
+    (sd) => !!sd.breakId && !w.openDoors.has(sd.breakId) && Math.max(sd.minX - p.x, 0, p.x - sd.maxX) < 7 && Math.max(sd.minY - p.y, 0, p.y - sd.maxY) < 4,
+  );
+  return { use, counter, scan };
+}
+
+/** Stage aspect for a phone: the screen's landscape ratio, kept between the desktop 16:10 and 2.2:1. */
+export function stageAspect(w: number, h: number): number {
+  const a = Math.max(w, h) / Math.max(1, Math.min(w, h));
+  return Math.min(2.2, Math.max(1.6, a));
+}
+
 export interface TouchControls {
   readonly enabled: boolean;
+  /** Show only the contextual buttons that apply right now. */
+  setContext(c: TouchContext): void;
   /** Current intent (an empty intent while hidden). */
   read(): PadIntent;
   setVisible(on: boolean): void;
@@ -166,14 +206,12 @@ interface StickEl {
   v: Vec2 | null;
 }
 
-const BUTTONS: { b: TouchButton; label: string; cls: string }[] = [
+const BUTTONS: { b: TouchButton; label: string; cls: string; ctx?: keyof TouchContext }[] = [
   { b: 'jump', label: 'JUMP', cls: 'tb-jump' },
   { b: 'dash', label: 'DASH', cls: 'tb-dash' },
-  { b: 'counter', label: 'CTR', cls: 'tb-ctr' },
-  { b: 'interact', label: 'USE', cls: 'tb-use' },
-  { b: 'weapon', label: 'WPN', cls: 'tb-wpn' },
-  { b: 'scan', label: 'SCAN', cls: 'tb-scan' },
-  { b: 'light', label: 'LIGHT', cls: 'tb-light' },
+  { b: 'interact', label: 'USE', cls: 'tb-use', ctx: 'use' },
+  { b: 'counter', label: 'CTR', cls: 'tb-ctr', ctx: 'counter' },
+  { b: 'scan', label: 'SCAN', cls: 'tb-scan', ctx: 'scan' },
 ];
 
 export function createTouchControls(stage: HTMLElement, hooks: { onScan(): void; onLight(): void; onTouch(): void }): TouchControls {
@@ -243,6 +281,8 @@ export function createTouchControls(stage: HTMLElement, hooks: { onScan(): void;
     s.id = null;
     s.v = null;
     s.zone.classList.remove('on');
+    s.base.style.left = '';
+    s.base.style.top = '';
     knob(s);
   }
   bindStick(move);
@@ -271,12 +311,17 @@ export function createTouchControls(stage: HTMLElement, hooks: { onScan(): void;
     el.addEventListener('lostpointercapture', up);
     el.addEventListener('contextmenu', (e) => e.preventDefault());
   }
-  for (const { b, label, cls } of BUTTONS) {
+  const ctxButtons: { el: HTMLElement; b: TouchButton; ctx: keyof TouchContext }[] = [];
+  for (const { b, label, cls, ctx } of BUTTONS) {
     const el = document.createElement('button');
     el.type = 'button';
     el.className = `tb ${cls}`;
     el.textContent = label;
     el.tabIndex = -1;
+    if (ctx) {
+      el.hidden = true;
+      ctxButtons.push({ el, b, ctx });
+    }
     pad.append(el);
     bindButton(el, b);
   }
@@ -301,6 +346,17 @@ export function createTouchControls(stage: HTMLElement, hooks: { onScan(): void;
 
   return {
     enabled: true,
+    setContext(c: TouchContext): void {
+      for (const cb of ctxButtons) {
+        const on = c[cb.ctx];
+        if (on === !cb.el.hidden) continue;
+        cb.el.hidden = !on;
+        if (!on) {
+          buttons.delete(cb.b);
+          cb.el.classList.remove('on');
+        }
+      }
+    },
     read(): PadIntent {
       if (!visible) return emptyPadIntent();
       const s: TouchState = { move: move.v, aim: aim.v, buttons };
@@ -320,6 +376,7 @@ export function createTouchControls(stage: HTMLElement, hooks: { onScan(): void;
 /** No-op controls for desktop. */
 export const NO_TOUCH: TouchControls = {
   enabled: false,
+  setContext() {},
   read: emptyPadIntent,
   setVisible() {},
   reset() {},

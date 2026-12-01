@@ -1,6 +1,7 @@
 # Judges' guide
 
 - **Live demo:** https://dlr55kf9v2hn7.cloudfront.net (desktop Chrome, Edge, Firefox or Safari with WebGL2; headphones recommended).
+- **Mobile:** the same URL works in a phone browser held in landscape, with on-screen touch controls (left stick: run, up to jump, down to drop; right stick: aim and fire, with Aim assist on; JUMP and DASH, plus USE, CTR and SCAN only when they apply). It was tested in emulated touch mode and an Android emulator, not on a physical phone, so desktop with keyboard and mouse is still the recommended way to judge it.
 - **Local source setup:** `npm install && npm run dev`, then open the printed URL in Chrome. Total demo time: 3 minutes.
 
 ## 3-minute demo script

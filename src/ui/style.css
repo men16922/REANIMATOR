@@ -572,36 +572,44 @@ body.large-hud #minimap-wrap, body.large-hud #classic-hud, body.large-hud #coach
 /* ---- touch controls (src/ui/touch.ts): phones and tablets only, html.touch ---- */
 html.touch, html.touch body { overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
 html.touch body { min-height: 100dvh; }
-html.touch #stage { --sw: min(100vw, calc(100dvh * 1.6)); border: 0; box-shadow: none; }
+/* Fill the landscape screen (aspect from the canvas set in main.ts); text scales by height so menus still fit. */
+html.touch #stage { --ar: var(--stage-ar, 1.6); --sw: min(100vw, calc(100dvh * var(--ar))); aspect-ratio: var(--ar); border: 0; box-shadow: none;
+  font-size: calc(var(--sw) / 80 * min(1, calc(1.6 / var(--ar)))); }
+html.touch #hud { font-size: 1.2em; }
+html.touch #weapon-bar { gap: 0.4em; }
+html.touch #weapon-bar .wpn-slot { min-height: 2.6em; display: inline-flex; align-items: center; padding-left: 0.6em; padding-right: 0.6em; }
+html.touch #weapon-bar .wpn-slot, html.touch .pill-ability:has(#battery) { pointer-events: auto; touch-action: none; padding-top: 0.35em; padding-bottom: 0.35em; }
+html.touch #weapon-bar .wpn-slot.locked { pointer-events: none; }
+html.touch .minimap-label, html.touch #weapon-bar b { display: none; }
 #touch { position: fixed; inset: 0; z-index: var(--z-hud); pointer-events: none; }
 html.touch #coach { z-index: 2; }
 html.touch #coach-skip { pointer-events: auto; padding: 0.4em 0.6em; border: 1px solid var(--c-line); border-radius: 0.3em; }
 html.touch #coach-skip kbd { display: none; }
 #touch[hidden] { display: none; }
-#touch .tz { position: absolute; bottom: 0; height: 70%; pointer-events: auto; touch-action: none; }
-#touch .tz-move { left: 0; width: 42%; }
-#touch .tz-aim { right: 0; width: 58%; }
-#touch .tstick { position: absolute; left: 22%; top: 68%; width: 24vh; height: 24vh; margin: -12vh 0 0 -12vh; border-radius: 50%;
-  border: 2px solid rgba(160, 220, 255, 0.28); background: rgba(10, 20, 32, 0.22); opacity: 0.55; transition: opacity 0.15s; }
-#touch .tz-aim .tstick { left: 38%; border-color: rgba(255, 170, 80, 0.32); }
+#touch .tz { position: absolute; bottom: 0; height: 68%; pointer-events: auto; touch-action: none; }
+#touch .tz-move { left: 0; width: 45%; }
+#touch .tz-aim { right: 0; width: 55%; }
+#touch .tstick { position: absolute; left: 24%; top: 66%; width: 26vh; height: 26vh; margin: -13vh 0 0 -13vh; border-radius: 50%;
+  border: 2px solid rgba(160, 220, 255, 0.22); background: rgba(10, 20, 32, 0.16); opacity: 0.4; transition: opacity 0.15s; }
+#touch .tz-aim .tstick { left: 34%; border-color: rgba(255, 170, 80, 0.26); }
 #touch .tz.on .tstick { opacity: 1; transition: none; }
-#touch .tstick i { position: absolute; left: 50%; top: 50%; width: 10vh; height: 10vh; border-radius: 50%; transform: translate(-50%, -50%);
-  background: rgba(160, 220, 255, 0.45); box-shadow: 0 0 12px rgba(120, 200, 255, 0.35); }
-#touch .tz-aim .tstick i { background: rgba(255, 170, 80, 0.5); box-shadow: 0 0 12px rgba(255, 140, 40, 0.35); }
-#touch .tbtns { position: absolute; right: 2vw; bottom: 3vh; display: grid; grid-template-columns: repeat(3, auto); gap: 1.6vh; align-items: end; justify-items: center; pointer-events: none; }
-#touch .tb { pointer-events: auto; touch-action: none; width: 10vh; height: 10vh; min-width: 34px; min-height: 34px; border-radius: 50%; padding: 0;
-  border: 2px solid rgba(200, 220, 240, 0.35); background: rgba(8, 14, 22, 0.5); color: #e8f0f8; font: 700 2.3vh/1 var(--font-mono); letter-spacing: 0.04em; }
+#touch .tstick i { position: absolute; left: 50%; top: 50%; width: 11vh; height: 11vh; border-radius: 50%; transform: translate(-50%, -50%);
+  background: rgba(160, 220, 255, 0.42); box-shadow: 0 0 12px rgba(120, 200, 255, 0.3); }
+#touch .tz-aim .tstick i { background: rgba(255, 170, 80, 0.46); box-shadow: 0 0 12px rgba(255, 140, 40, 0.3); }
+/* JUMP in the bottom-right corner, DASH to its left, contextual buttons in an arc above. */
+#touch .tbtns { position: absolute; right: max(2vw, env(safe-area-inset-right)); bottom: 4vh; width: 34vh; height: 34vh; pointer-events: none; }
+#touch .tb { position: absolute; pointer-events: auto; touch-action: none; width: 12vh; height: 12vh; min-width: 40px; min-height: 40px; border-radius: 50%; padding: 0;
+  border: 2px solid rgba(200, 220, 240, 0.32); background: rgba(8, 14, 22, 0.42); color: #e8f0f8; font: 700 2.4vh/1 var(--font-mono); letter-spacing: 0.04em; }
+#touch .tb[hidden] { display: none; }
 #touch .tb.on { background: rgba(255, 170, 80, 0.55); border-color: #ffb347; color: #000; }
-#touch .tb-jump { width: 15vh; height: 15vh; font-size: 3vh; border-color: rgba(120, 220, 160, 0.55); }
-#touch .tb-dash { width: 12.5vh; height: 12.5vh; border-color: rgba(120, 200, 255, 0.55); }
-#touch .tb-scan { grid-column: 1; grid-row: 1; }
-#touch .tb-wpn { grid-column: 2; grid-row: 1; }
-#touch .tb-light { grid-column: 3; grid-row: 1; }
-#touch .tb-ctr { grid-column: 1; grid-row: 2; }
-#touch .tb-use { grid-column: 2; grid-row: 2; }
-#touch .tb-dash { grid-column: 2; grid-row: 3; }
-#touch .tb-jump { grid-column: 3; grid-row: 2 / span 2; }
-#touch .tb-pause { position: absolute; top: 26%; left: 2vw; width: 8vh; height: 8vh; border-radius: 1vh; font-size: 2.4vh; }
+#touch .tb-jump { right: 0; bottom: 0; width: 17vh; height: 17vh; font-size: 3vh; border-color: rgba(120, 220, 160, 0.5); }
+#touch .tb-dash { right: 19vh; bottom: 0; width: 13vh; height: 13vh; border-color: rgba(120, 200, 255, 0.5); }
+#touch .tb-use, #touch .tb-ctr, #touch .tb-scan { border-color: rgba(255, 200, 90, 0.75); color: #ffd27a; animation: tb-in 0.18s ease-out; }
+#touch .tb-use { right: 2vh; bottom: 19vh; }
+#touch .tb-ctr { right: 15vh; bottom: 15vh; }
+#touch .tb-scan { right: 28vh; bottom: 11vh; }
+@keyframes tb-in { from { transform: scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+#touch .tb-pause { position: absolute; top: 27vh; left: max(2vw, env(safe-area-inset-left)); width: 9vh; height: 9vh; border-radius: 1vh; font-size: 2.6vh; background: rgba(8, 14, 22, 0.55); }
 #rotate-hint { display: none; }
 @media (orientation: portrait) {
   html.touch #rotate-hint { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1em;

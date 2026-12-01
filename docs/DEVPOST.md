@@ -2,7 +2,7 @@
 
 Category: **Resurrection**. Paste each section into the matching Devpost field.
 
-- Live demo: https://dlr55kf9v2hn7.cloudfront.net (desktop Chrome, Edge, Firefox or Safari with WebGL2)
+- Live demo: https://dlr55kf9v2hn7.cloudfront.net (desktop Chrome, Edge, Firefox or Safari with WebGL2); phones get touch controls in landscape
 - Code: https://github.com/men16922/REANIMATOR (MIT)
 - Video: https://youtu.be/TvyT1M4yLzY
 
@@ -27,8 +27,11 @@ In the 3D game you wake in a sealed cryo station, fight down to the reactor, bre
 - Six connected sectors with weapon-locked doors, hidden walls and ability gates (Thruster Boots, Crawl Slide, Scan Lens and more).
 - Six weapons, a dash, a melee counter, three bosses with telegraphed phases.
 - Music and sound are synthesised at runtime; there are no audio files.
+- **Touch controls on phones** in landscape (see the note under "What it does").
 - **Classic View** (`V`): a 320x200, 256-colour dithered render of the same scene.
 - **Physics Lab** (Extras menu): the original 1996 movement log next to a replay of the restored movement code (`motion.ts`, not the 3D game's own movement). A mutation mode changes one constant and shows the check failing.
+
+**Mobile:** the same URL works in a phone browser held in landscape, with on-screen touch controls (left stick: run, up to jump, down to drop; right stick: aim and fire, with Aim assist on; JUMP and DASH, plus USE, CTR and SCAN only when they apply). It was tested in emulated touch mode and an Android emulator, not on a physical phone, so desktop with keyboard and mouse is still the recommended way to judge it.
 
 The two parts are separate. The Lab covers the restored 15 Hz movement code. The 3D game uses its own 60 Hz movement (`motion3d.ts`), designed for this game after studying the original's movement rules, and it is not compared against the original.
 

@@ -58,7 +58,7 @@ import { runUiAudit, type UiAuditReport } from './uiAudit.ts';
 import { resultCheckpointLine, resumeButtonLabel } from './resultCopy.ts';
 import { readLayers } from './debugLayers.ts';
 import { getFailedModelNames3D, getLoadedModelNames3D } from '../render3d/riggedModels.ts';
-import { createTouchControls, mergePad, NO_TOUCH, requestLandscape, touchHint, wantsTouch, type TouchControls } from './touch.ts';
+import { createTouchControls, mergePad, NO_TOUCH, requestLandscape, stageAspect, touchContext, touchHint, wantsTouch, type TouchControls } from './touch.ts';
 
 const SIM_HZ_3D = 60;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -104,7 +104,13 @@ let dismissLoading: () => void = () => {};
 // Must probe WebGL2 BEFORE any getContext('2d') call, because a canvas locks context type on first acquire.
 let scene3d: Scene3DRenderer | null = null;
 try {
-  scene3d = new Scene3DRenderer(canvas);
+  if (touchMode) {
+    // Phones: fill the landscape screen instead of letterboxing a 16:10 frame, and draw at 1x density.
+    const ar = stageAspect(window.innerWidth, window.innerHeight);
+    canvas.width = Math.round(canvas.height * ar);
+    document.documentElement.style.setProperty('--stage-ar', ar.toFixed(4));
+  }
+  scene3d = new Scene3DRenderer(canvas, touchMode ? { maxPixelRatio: 1 } : {});
 } catch {
   scene3d = null;
 }
@@ -199,6 +205,10 @@ let world: WorldState3D = freshWorld();
 /** Difficulty and assist choices persist and apply to the next run (assist toggles also apply live). */
 let difficulty: Difficulty3D = parseDifficulty(store(STORE.difficulty));
 let assist: AssistOptions3D = parseAssist(store(STORE.assist));
+// Touch aiming is coarse: a phone with no saved assist settings starts with Aim assist on (Settings can turn it off).
+if (typeof window !== 'undefined' && store(STORE.assist) === null && wantsTouch(location.search, matchMedia('(pointer: coarse)').matches, navigator.maxTouchPoints ?? 0)) {
+  assist = { ...assist, aim: true };
+}
 let fireLatched = false;
 const attract = new Attract();
 /** Live only while EXTRAS > WATCH SHOWCASE plays. */
@@ -1277,6 +1287,7 @@ function frame(t: number): void {
 function frameBody(t: number): void {
   // The pad hides under the opening cinematic (a tap skips it) and returns when play starts.
   touch.setVisible(mode === 'playing' && !introActive);
+  if (touch.enabled && mode === 'playing') touch.setContext(touchContext(world));
   const startNow = readPad().start;
   if (risingEdge(padStartPrev, startNow)) {
     if (mode === 'playing') {
@@ -1654,6 +1665,18 @@ if (touchMode) {
   if (hl) hl.textContent = 'Tap to choose · touch controls or a gamepad';
   const cb = document.querySelector('#title .credit-badge');
   if (cb) cb.textContent = 'WEBGL2 · TOUCH / GAMEPAD';
+  $('intro-skip').textContent = 'Tap to skip intro';
+  // Weapons and the headlamp are tapped on the HUD itself, so the pad only needs JUMP and DASH plus contextual buttons.
+  for (let n = 1; n <= 6; n++) {
+    $(`wpn-${n}`).addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (mode === 'playing') weaponQueue = n as WeaponSlot3D;
+    });
+  }
+  $('battery').closest('.pill')?.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    if (mode === 'playing') lightQueued = true;
+  });
   const hint = document.createElement('div');
   hint.id = 'rotate-hint';
   hint.innerHTML = '<b>Rotate your device</b><span>REANIMATOR plays in landscape.</span>';

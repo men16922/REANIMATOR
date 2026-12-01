@@ -528,7 +528,8 @@ export class Scene3DRenderer {
   private modelsReady = false;
   private lastRenderMs = performance.now();
 
-  constructor(canvas: HTMLCanvasElement) {
+  /** `maxPixelRatio` caps the drawing-buffer density (phones pass 1 to keep the fill rate down). */
+  constructor(canvas: HTMLCanvasElement, opts: { maxPixelRatio?: number } = {}) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.info.autoReset = false;
     this.renderer.setSize(canvas.width, canvas.height, false);
@@ -544,7 +545,7 @@ export class Scene3DRenderer {
       this.lastRenderMs = performance.now();
       this.onContextChange?.(false);
     });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, opts.maxPixelRatio ?? 1.5));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.4;

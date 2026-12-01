@@ -64,7 +64,7 @@ That is the whole scope of the restoration, and it is exercised by the Physics L
 
 A desktop browser with WebGL2 (current Chrome, Edge, Firefox or Safari), a keyboard and mouse (or gamepad), and a GPU from the last ten years.
 
-**Phones and tablets:** open the same URL in the mobile browser and hold the device in landscape. On-screen touch controls appear automatically: the left stick runs (push up to jump, down to drop), the right stick aims and fires, plus JUMP, DASH, CTR, USE, WPN, SCAN and LIGHT buttons. Tested so far only in emulated touch mode and an Android emulator, not on a physical phone. An optional Android/iOS WebView wrapper of the same web build is in [`mobile/`](mobile/README.md).
+**Phones and tablets:** open the same URL in the mobile browser and hold the device in landscape. The game fills the screen and on-screen touch controls appear automatically: the left stick runs (push up to jump, down to drop), the right stick aims and fires (Aim assist starts on), JUMP and DASH stay on screen, and USE, CTR and SCAN appear only when there is something to use, counter or scan. Tap a weapon or LIGHT on the HUD to switch. Tested so far only in emulated touch mode and an Android emulator, not on a physical phone. An optional Android/iOS WebView wrapper of the same web build is in [`mobile/`](mobile/README.md).
 
 ## Run from source
 

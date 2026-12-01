@@ -2,7 +2,9 @@
 
 A [Capacitor](https://capacitorjs.com) 9 wrapper around the web build in `../dist`. The game code is the same as the
 browser version; phones get the on-screen touch pad from `src/ui/touch.ts` (twin-stick: left stick runs, up jumps,
-down drops; right stick aims and fires past half deflection; JUMP, DASH, CTR, USE, WPN, SCAN, LIGHT buttons; pause top left).
+down drops; right stick aims and fires past half deflection; JUMP and DASH always, USE/CTR/SCAN only when they apply;
+weapons and LIGHT are tapped on the HUD; pause on the left). On a phone the stage fills the landscape screen
+(aspect 16:10 to 2.2:1) and renders at 1x pixel density.
 
 Both shells are locked to landscape:
 
