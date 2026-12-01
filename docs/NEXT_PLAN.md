@@ -16,7 +16,7 @@
 
 - [ ] (사용자) Devpost 설명란 `766 unit tests`→768 수정, 트레일러에 Kiro spec/hook/steering 화면 포함 여부 확인(없으면 짧은 컷 추가·재업로드 검토), 로컬 커밋 `062172f` 푸시 승인.
 
-- [ ] (사용자, 2026-12-05 07:00 KST 전) `docs/SUBMISSION_REVIEW_2026-12-01.md` §5 문안을 Devpost·YouTube에 반영, 새 트레일러(`docs/evidence/demo/reanimator_trailer.mp4`, 미업로드) 업로드 여부 결정, 푸시·CloudFront 재배포(Lab 문구 반영), §6 사람 플레이 체크리스트 수행.
+- [ ] (사용자, 2026-12-05 07:00 KST 전) `docs/SUBMISSION_REVIEW_2026-12-01.md` YouTube 제목·설명란을 §5 문안으로 수정(Devpost·푸시·재배포는 2026-12-01 완료), 새 트레일러 업로드는 선택, §6 사람 플레이 체크리스트 수행.
 
 ## 참고/선택 백로그 (필요 시 마감 이후 포크에서)
 

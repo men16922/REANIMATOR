@@ -20,7 +20,9 @@ People who like run-and-gun and metroidvania games and can play it in a browser,
 
 ## What it does
 
-REANIMATOR is a 3D side-view metroidvania that runs in the browser. You wake in a sealed cryo station, fight down to the reactor, break the Core Warden and escape a 90-second meltdown. Two more stages follow (Foundry Line, Reactor Spire), each with its own boss.
+REANIMATOR has two parts. The **Physics Lab** replays movement code restored from the 1996 DOS game *Abuse* next to the original run log and compares 11 fields at every logged tick with zero tolerance (three development scenarios and one sealed holdout). The **3D game** is a new design that began with that research and has its own 60 Hz movement.
+
+In the 3D game you wake in a sealed cryo station, fight down to the reactor, break the Core Warden and escape a 90-second meltdown. Two more stages follow (Foundry Line, Reactor Spire), each with its own boss.
 
 - Six connected sectors with weapon-locked doors, hidden walls and ability gates (Thruster Boots, Crawl Slide, Scan Lens and more).
 - Six weapons, a dash, a melee counter, three bosses with telegraphed phases.
