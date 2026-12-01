@@ -1,0 +1,8 @@
+{
+  "appId": "com.men16922.reanimator",
+  "appName": "REANIMATOR",
+  "webDir": "../dist",
+  "backgroundColor": "#05080d",
+  "android": { "backgroundColor": "#05080d" },
+  "ios": { "backgroundColor": "#05080d", "contentInset": "never" }
+}

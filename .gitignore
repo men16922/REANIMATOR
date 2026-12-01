@@ -51,3 +51,6 @@ release/
 
 # Demo/trailer renders and raw captures (upload to YouTube, not git)
 docs/evidence/demo/
+
+# mobile shell (Capacitor): deps and build output
+mobile/node_modules/

@@ -58,10 +58,17 @@ import { runUiAudit, type UiAuditReport } from './uiAudit.ts';
 import { resultCheckpointLine, resumeButtonLabel } from './resultCopy.ts';
 import { readLayers } from './debugLayers.ts';
 import { getFailedModelNames3D, getLoadedModelNames3D } from '../render3d/riggedModels.ts';
+import { createTouchControls, mergePad, NO_TOUCH, requestLandscape, touchHint, wantsTouch, type TouchControls } from './touch.ts';
 
 const SIM_HZ_3D = 60;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const canvas = $<HTMLCanvasElement>('screen');
+// Phones and tablets get an on-screen twin-stick pad (src/ui/touch.ts); it feeds the same intent path as a gamepad.
+const touchMode = typeof window !== 'undefined' && wantsTouch(location.search, matchMedia('(pointer: coarse)').matches, navigator.maxTouchPoints ?? 0);
+if (touchMode) document.documentElement.classList.add('touch');
+let touch: TouchControls = NO_TOUCH;
+/** Running inside the Capacitor Android/iOS shell (mobile/), which locks landscape natively. */
+const isNativeShell = (): boolean => !!(window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.();
 $('title-logo').innerHTML = buildLogoSvg('t');
 $('loading-logo').innerHTML = buildLogoSvg('l');
 
@@ -292,12 +299,15 @@ function currentAim3D(): { x: number; y: number } {
 let padPrev: PadIntent = emptyPadIntent();
 let padStartPrev = false;
 /** First connected standard-mapping pad, mapped to intents. Read only in the input layer, never in the sim. */
-function readPad(): PadIntent {
+function readGamepad(): PadIntent {
   try {
     const pads = navigator.getGamepads?.() ?? [];
     for (const g of pads) if (g && g.connected && (g.mapping === 'standard' || g.mapping === '')) return mapGamepad(g);
   } catch { /* Gamepad API unavailable */ }
   return emptyPadIntent();
+}
+function readPad(): PadIntent {
+  return touch.enabled ? mergePad(readGamepad(), touch.read()) : readGamepad();
 }
 
 function buildInput(): InputState3D {
@@ -349,6 +359,7 @@ function buildInput(): InputState3D {
 }
 
 function releaseInput(): void {
+  touch.reset();
   keys.clear();
   mouse.leftDown = false;
   mouse.rightDown = false;
@@ -367,6 +378,7 @@ function show(m: Mode): void {
   ui.pause.hidden = m !== 'paused';
   ui.result.hidden = m !== 'result';
   ui.hud.hidden = m === 'title' || m === 'showcase';
+  touch.setVisible(m === 'playing' && !introActive);
   $('demo-badge').hidden = !(m === 'playing' && demoStop);
   if (m !== 'showcase') $('showcase-caption').hidden = true;
   ui.revived.hidden = true;
@@ -437,6 +449,7 @@ let worldSerial = 0;
 
 function start(forceIntro = false, stop: DemoStop | null = null, stage: StageId3D = 1): void {
   manualHold = false;
+  if (touch.enabled && !isNativeShell()) requestLandscape();
   world = freshWorld({ difficulty, assist, stage });
   world.player.abilities = mergeAbilities(world.player.abilities);
   stageCardPending = stage > 1 && !stop;
@@ -939,7 +952,8 @@ function updateCoach(): void {
     const crawler = world.enemies.find((e) => e.id === OPENING_ENEMY_ID);
     if (onboarding.usage.fired || !crawler || !crawler.alive || world.tick > 720 || mode !== 'playing') openingShoot = false;
   }
-  const hint: Hint | null = mode === 'playing' && !manualHold && !introActive ? (openingShoot ? OPENING_SHOOT_HINT : (onboarding.update(world, false) ?? tutorial.update(world))) : null;
+  const raw: Hint | null = mode === 'playing' && !manualHold && !introActive ? (openingShoot ? OPENING_SHOOT_HINT : (onboarding.update(world, false) ?? tutorial.update(world))) : null;
+  const hint = raw && touch.enabled ? touchHint(raw) : raw;
   if (onboarding.done.size !== onboardingSaved) {
     onboardingSaved = onboarding.done.size;
     store(STORE.hints, JSON.stringify([...onboarding.done]));
@@ -1261,6 +1275,8 @@ function frame(t: number): void {
 }
 
 function frameBody(t: number): void {
+  // The pad hides under the opening cinematic (a tap skips it) and returns when play starts.
+  touch.setVisible(mode === 'playing' && !introActive);
   const startNow = readPad().start;
   if (risingEdge(padStartPrev, startNow)) {
     if (mode === 'playing') {
@@ -1620,6 +1636,36 @@ window.addEventListener('keydown', (e) => {
   if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
 });
 window.addEventListener('keyup', (e) => keys.delete(e.code));
+if (touchMode) {
+  touch = createTouchControls($('stage'), {
+    onScan: () => { if (mode === 'playing') scanQueued = true; },
+    onLight: () => { if (mode === 'playing') lightQueued = true; },
+    onTouch: () => {},
+  });
+  $('coach-skip').addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    if (!tutorial.on) return;
+    tutorial.skip();
+    saveTutorial();
+    syncTutorialButton();
+  });
+  // Title chrome names the input you actually have.
+  const hl = document.querySelector('#title .hint-line');
+  if (hl) hl.textContent = 'Tap to choose · touch controls or a gamepad';
+  const cb = document.querySelector('#title .credit-badge');
+  if (cb) cb.textContent = 'WEBGL2 · TOUCH / GAMEPAD';
+  const hint = document.createElement('div');
+  hint.id = 'rotate-hint';
+  hint.innerHTML = '<b>Rotate your device</b><span>REANIMATOR plays in landscape.</span>';
+  document.body.append(hint);
+  // Turning the phone to portrait covers the game with the rotate hint, so pause instead of playing on blind.
+  matchMedia('(orientation: portrait)').addEventListener('change', (e) => {
+    if (e.matches && mode === 'playing') {
+      releaseInput();
+      show('paused');
+    }
+  });
+}
 canvas.addEventListener('mousemove', (e) => {
   const r = canvas.getBoundingClientRect();
   mouse.normX = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
