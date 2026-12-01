@@ -4,7 +4,7 @@
 
 ## 2026-12-01 범위 문구 정정
 
-Lab(`motion.ts`, 복원·검증)과 3D 본편(`motion3d.ts`, 신규 설계)을 구분하도록 README·`index.html`·reel/demo 캡션·JUDGES·DEVPOST·트레일러 카드를 정정. `make check` exit 0(768/768, dist-guard 56 files 20,781,238 B). 브라우저는 AI 에이전트(Playwright)만, 사람 플레이 미실시. 상세 [SUBMISSION_REVIEW_2026-12-01](SUBMISSION_REVIEW_2026-12-01.md). 라이브 반영은 푸시·재배포 후.
+Lab(`motion.ts`, 복원·검증)과 3D 본편(`motion3d.ts`, 신규 설계)을 구분하도록 README·`index.html`·reel/demo 캡션·JUDGES·DEVPOST·트레일러 카드를 정정. `make check` exit 0(768/768, dist-guard 56 files 20,781,238 B). 브라우저는 AI 에이전트(Playwright)만, 사람 플레이 미실시. 상세 [SUBMISSION_REVIEW_2026-12-01](SUBMISSION_REVIEW_2026-12-01.md). 2026-12-01 푸시(`c8e8edc`)와 CloudFront 재배포·무효화(`IKO3KQO6PX4P9IN7AAK0BW1A8`) 완료, 라이브 `index.html` MD5 `768717e7b9b49e99d8c786871c80bffd` = 로컬 `dist/`. Devpost는 로그인 필요로 미수정.
 
 ## R28 제출·잔여 검증 상태 (2026-11-22)
 
