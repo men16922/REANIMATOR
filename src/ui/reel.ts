@@ -106,8 +106,8 @@ const SPIRE_INPUTS: Frame[] = [
 const DEFS: Omit<ReelCut, 'start'>[] = [
   {
     id: 'hook', duration: 10, target: 'lab', labMode: 'pass', flashy: true,
-    caption: '1996 DOS physics, verified frame-exact',
-    sub: 'Restoration Lab: original log vs engine replay, 11 fields, PASS. Mutate one constant and it fails.',
+    caption: '1996 movement restored, checked against the original',
+    sub: 'Physics Lab: original run log vs restored motion code, 11 fields per tick, PASS. Mutate one constant and it fails.',
     beats: [{ at: 6, labMode: 'mutation' }],
   },
   {
@@ -174,7 +174,7 @@ const DEFS: Omit<ReelCut, 'start'>[] = [
   {
     id: 'endcard', duration: 6, target: 'endcard', flashy: false,
     caption: 'REANIMATOR',
-    sub: 'Abuse physics restored frame-exact, six-sector 3D metroidvania, deterministic sim. Press any key to play.',
+    sub: 'Abuse movement checked in the Physics Lab, plus a new six-sector 3D metroidvania. Press any key to play.',
   },
 ];
 

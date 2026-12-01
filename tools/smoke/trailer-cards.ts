@@ -18,8 +18,8 @@ const base = `html,body{margin:0;width:1920px;height:1080px;background:transpare
 
 const cards: Record<string, string> = {
   c_1996: `<div class="b"><div class="mid">1996.</div><div class="tag">A DOS SHAREWARE CLASSIC.</div></div>`,
-  c_rebuilt: `<div class="b"><div class="mid" style="font-size:90px">REBUILT FRAME BY FRAME.</div><div class="tag">11 PHYSICS FIELDS · ZERO TOLERANCE.</div></div>`,
-  cap_lab: `<div class="cap">1996 PHYSICS · VERIFIED<small>ORIGINAL LOG VS ENGINE · MUTATE 1 CONSTANT → FAIL</small></div>`,
+  c_rebuilt: `<div class="b"><div class="mid" style="font-size:90px">ITS MOVEMENT, RESTORED.</div><div class="tag">CHECKED AGAINST THE ORIGINAL · 11 FIELDS</div></div>`,
+  cap_lab: `<div class="cap">PHYSICS LAB · RESTORED 1996 MOVEMENT<small>ORIGINAL RUN LOG VS RESTORED CODE · MUTATE 1 CONSTANT → FAIL</small></div>`,
   cap_classic: `<div class="cap">PRESS V · CLASSIC VIEW<small>320x200 BAYER DITHER · SAME SIM UNDERNEATH</small></div>`,
   cap_sectors: `<div class="cap">SIX CONNECTED SECTORS<small>ABILITY GATES · HAZARDS · HIDDEN WALLS</small></div>`,
   cap_combat: `<div class="cap">PARRY · SCAN · SIX WEAPONS<small>COUNTER FOES · EXPOSE SECRETS · BREAK LOCKS</small></div>`,
@@ -29,7 +29,7 @@ const cards: Record<string, string> = {
   cap_spire: `<div class="cap">SPIRE WARDEN<small>STAGE 3 BOSS · BREAK ITS GUARD</small></div>`,
   cap_warden: `<div class="cap">CORE WARDEN<small>THREE PHASES · COUNTER TO EXPOSE</small></div>`,
   cap_meltdown: `<div class="cap">MELTDOWN · 90 SECONDS<small>ESCAPE BEFORE THE HATCH SEALS</small></div>`,
-  end: `<div class="b" style="background:radial-gradient(ellipse at center,#241009 0%,#050304 78%)"><div class="big">REANIMATOR</div><div class="tag">1996 ABUSE PHYSICS · REANIMATED IN 3D</div><div class="url">dlr55kf9v2hn7.cloudfront.net</div><div class="tag" style="font-size:30px;letter-spacing:6px;margin-top:24px">PLAY FREE IN YOUR BROWSER · 3 STAGES · 60 FPS</div><div class="kiro">BUILT WITH KIRO</div></div>`,
+  end: `<div class="b" style="background:radial-gradient(ellipse at center,#241009 0%,#050304 78%)"><div class="big">REANIMATOR</div><div class="tag">A NEW 3D GAME · BUILT FROM ABUSE RESEARCH</div><div class="url">dlr55kf9v2hn7.cloudfront.net</div><div class="tag" style="font-size:30px;letter-spacing:6px;margin-top:24px">PLAY FREE IN YOUR BROWSER · 3 STAGES · 60 FPS</div><div class="kiro">BUILT WITH KIRO · SPECS · STEERING · HOOKS</div></div>`,
 };
 
 const browser = await chromium.launch({ channel: 'chrome' });

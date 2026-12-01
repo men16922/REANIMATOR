@@ -6,6 +6,14 @@ Category: **Resurrection**. Paste each section into the matching Devpost field.
 - Code: https://github.com/men16922/REANIMATOR (MIT)
 - Video: https://youtu.be/TvyT1M4yLzY
 
+## Short description (tagline)
+
+A new 3D metroidvania in your browser, plus a Physics Lab that checks restored 1996 *Abuse* movement code against recordings of the original game.
+
+## Who it is for
+
+People who like run-and-gun and metroidvania games and can play it in a browser, and people curious how a 1996 game's movement can be rebuilt and checked instead of imitated. What they get: a playable three-stage game, and a Lab where the restoration claim can be tested (including a demo mutation that makes it fail). We have not measured player numbers, enjoyment or any productivity effect.
+
 ## Inspiration
 
 *Abuse* (Crack dot Com, 1996) was a DOS run-and-gun with mouse aim and a headlamp in the dark. Its movement felt unlike anything else, and that feel is what usually gets lost in remakes. We wanted to bring it back as a game people can play today, and to prove that the feel survived instead of just claiming it.
@@ -18,21 +26,21 @@ REANIMATOR is a 3D side-view metroidvania that runs in the browser. You wake in 
 - Six weapons, a dash, a melee counter, three bosses with telegraphed phases.
 - Music and sound are synthesised at runtime; there are no audio files.
 - **Classic View** (`V`): a 320x200, 256-colour dithered render of the same scene.
-- **Physics Lab** (Extras menu): the original 1996 movement log and our engine's replay side by side. A mutation mode changes one constant and shows the check failing.
+- **Physics Lab** (Extras menu): the original 1996 movement log next to a replay of the restored movement code (`motion.ts`, not the 3D game's own movement). A mutation mode changes one constant and shows the check failing.
+
+The two parts are separate. The Lab covers the restored 15 Hz movement code. The 3D game uses its own 60 Hz movement (`motion3d.ts`), designed for this game after studying the original's movement rules, and it is not compared against the original.
 
 ## How we built it
 
-The resurrection part comes first. We analysed the *Abuse* DOS shareware 1.05 binary (LE executable converted to ELF, then decompiled), read the game's Lisp scripts, and recorded the original running in DOSBox with an instrumented harness. From that we rebuilt the player movement (run, jump, gravity, wall contact) in TypeScript. The engine matches the original frame by frame on all 11 measured fields in three development scenarios and one sealed holdout scenario that was never used for tuning.
+The resurrection part comes first. We analysed the *Abuse* DOS shareware 1.05 binary (LE executable converted to ELF, then decompiled), read the game's Lisp scripts, and recorded the original running in DOSBox with an instrumented harness. From that we rebuilt the player movement (run, jump, gravity, wall contact) in TypeScript. The restored engine matches the original log on all 11 measured fields at every logged tick in three development scenarios and one sealed holdout scenario that was never used for tuning. The 15 Hz tick is a design value; the original tick rate was not measured.
 
-On top of that physics we designed a new 3D game with Three.js and WebGL2. The levels, enemies, bosses, art and music are original. Models came from Meshy. A release check fails the build if any original *Abuse* file ends up in it.
+Starting from that research we designed a new 3D game with Three.js and WebGL2, with its own 60 Hz movement. The levels, enemies, bosses, art and music are original. Models came from Meshy. A release check fails the build if any original *Abuse* file ends up in it.
 
-Kiro drove the specs, steering, hooks, and parallel build rounds:
+How Kiro helped, as problem -> feature -> result (details and evidence in `docs/KIRO_USAGE.md`):
 
-- **Specs.** Five specs, run in order: binary reference, restored motion, 2D slice, 3D quarter-view (later replaced), side-view metroidvania.
-- **Steering.** An always-on steering file lists the sealed files and the scope of the restoration. This kept every session from editing the verified physics.
-- **Hook.** An agent hook re-runs the full gate whenever the engine or verifier is saved.
-- **Sub-agents.** Fourteen rounds of parallel sub-agents, each working in its own git worktree, followed by an integration agent that merged the branches and re-ran the gate.
-- **MCP.** The Meshy MCP server generated the 11-piece terrain kit, and the Playwright MCP checked builds in a real browser.
+- **Keeping verified physics from drifting across many agent sessions.** Problem: each new session could "fix" the restored engine to make a test pass. Used: an always-on steering file listing the sealed files and the restoration scope, a PostFileSave hook that runs `make check` when the engine or verifier is saved (4 runs logged on 2026-11-14, all exit 0), and a PreToolUse hook that blocks writes to sealed files (script tested by hand; no in-Kiro trigger recorded yet). Result: the restored engine and the holdout stayed untouched while the 3D game was built around them.
+- **Building a large game without losing the thread.** Problem: five specs' worth of work (binary reference, restored motion, 2D slice, 3D, metroidvania). Used: Kiro specs with requirements/design/tasks (85 of 91 tasks checked; the open ones are human playtests and an MCP connection), and 14 rounds of parallel sub-agents, one git worktree each, merged by an integration agent that re-ran the gate. Result: the 3D game, three stages and three bosses, with `make check` as the common bar.
+- **Bugs unit tests could not see.** Problem: invisible menus, SVG transforms overridden by CSS animations, an instanced buffer one lamp short. Used: the Playwright MCP to drive a real Chrome for screenshots and console checks; the Meshy MCP generated the 11-piece terrain kit. Result: those bugs were found and fixed. Not used: Kiro powers and property-based testing. The REA reverse-engineering tool ran as a CLI, not through Kiro.
 
 ## Challenges we ran into
 
@@ -42,7 +50,7 @@ Kiro drove the specs, steering, hooks, and parallel build rounds:
 
 ## Accomplishments that we're proud of
 
-- 1996 movement physics restored and verified frame by frame against the original. We do not claim anything beyond what we measured.
+- Selected 1996 movement scenarios restored and verified tick by tick, zero tolerance, against logs of the original, including one sealed holdout. We do not claim anything beyond those four scenarios.
 - A complete game with three stages, three bosses and three endings that runs at 60 fps in a browser.
 - A deterministic simulation. Bots play every stage on every difficulty as part of `make check`, along with 768 unit tests.
 

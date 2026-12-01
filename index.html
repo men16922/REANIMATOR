@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>REANIMATOR</title>
-    <meta name="description" content="Wake in a sealed station. Reach the burning core, break it, and get out. A 3D side-view sci-fi metroidvania with three stages, six weapons and three bosses, on movement physics restored from the 1996 DOS game Abuse. Runs in your browser." />
+    <meta name="description" content="Wake in a sealed station. Reach the burning core, break it, and get out. A 3D side-view sci-fi metroidvania with three stages, six weapons and three bosses, with a Physics Lab that checks restored movement from the 1996 DOS game Abuse against its original run logs. Runs in your browser." />
     <meta name="theme-color" content="#05080d" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="REANIMATOR" />
@@ -286,7 +286,7 @@
           <ul>
             <li><b>Explore.</b> Locked doors, hidden walls and ability gates. Thruster Boots, Blast Core, Scan Lens and Thermal Plating open new routes. Energy Tanks raise your health.</li>
             <li><b>Fight.</b> Six weapons, a dash with brief invulnerability, a counter, and the three-phase Core Warden.</li>
-            <li><b>Look back.</b> Press V for Classic View, a 320x200 dithered look that nods to 1996 shooters. The Physics lab replays the recorded movement tests that the run and jump feel was tuned against.</li>
+            <li><b>Look back.</b> Press V for Classic View, a 320x200 dithered look that nods to 1996 shooters. The Physics lab replays the restored 1996 <i>Abuse</i> movement code against recorded runs of the original. This game's own 60 Hz movement is a separate, new design.</li>
           </ul>
           <button id="revived-close">Back</button>
         </section>
@@ -323,7 +323,7 @@
             <b id="lab-status" role="status" aria-live="polite"></b>
             <button id="lab-close">Back</button>
           </header>
-          <p class="lab-sub">Same scenario, same start state, same inputs. Every tick, 11 fields, zero tolerance.</p>
+          <p class="lab-sub">Restored <i>Abuse</i> movement code (<code>motion.ts</code>) vs the original run log: same start state, same inputs, 11 fields every tick, zero tolerance. Not the 3D game's own movement.</p>
           <div class="lab-top">
             <div id="lab-cards" class="lab-cards" role="group" aria-label="Scenarios"></div>
             <label class="lab-mut" id="lab-mut-wrap"><input type="checkbox" id="lab-mutation" /><span><b>Demo mutation</b><small>moves the wall 3 px; not an original bug</small></span></label>
@@ -333,7 +333,7 @@
             <div class="lab-left">
               <div class="lab-split">
                 <figure class="lab-fig lab-orig"><figcaption><i></i>RECORDED <small>(1996 run log)</small></figcaption><canvas id="lab-orig" width="320" height="200"></canvas></figure>
-                <figure class="lab-fig lab-new"><figcaption><i></i>REPLAYED <small>(this game)</small></figcaption><canvas id="lab-new" width="320" height="200"></canvas></figure>
+                <figure class="lab-fig lab-new"><figcaption><i></i>REPLAYED <small>(restored motion.ts)</small></figcaption><canvas id="lab-new" width="320" height="200"></canvas></figure>
               </div>
               <figure class="lab-fig lab-over"><figcaption>OVERLAY <small>orange: logged · cyan: replayed</small><span id="lab-note"></span></figcaption><canvas id="lab-plot" width="800" height="130"></canvas></figure>
               <div class="lab-transport">
@@ -362,7 +362,7 @@
                   <li><b>Compared.</b> <code>motion.ts</code> starts from the first logged row only, replays the same inputs, and must match every field exactly (tolerance 0, fixed before the first run).</li>
                   <li><b>Held out.</b> One scenario was kept aside and never used for tuning.</li>
                 </ol>
-                <p class="lab-caveat"><b>15 Hz is a design value.</b> Scope: movement physics only. All art in this game is original.</p>
+                <p class="lab-caveat"><b>15 Hz is a design value</b>; the original tick rate was not measured. Scope: four movement scenarios (S1, S2, S3, sealed scenario M05) on the restored movement code only. The 3D game's 60 Hz movement (<code>motion3d.ts</code>) is new design and is not covered by this check. All art in this game is original.</p>
               </div>
             </aside>
           </div>

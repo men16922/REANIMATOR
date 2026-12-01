@@ -238,7 +238,7 @@ export const SHOWCASE_CUT_SECONDS = 7.5;
  * (Stage 1 wins at 4978, Stage 2 at 2858, Stage 3 at 3243). Each cut seeks by re-running its own stage's bot from a fresh world.
  */
 export const SHOWCASE_REEL: readonly ShowCut[] = [
-  { tick: 60, sector: 'airlock', caption: '1996 physics, frame-exact', sub: 'Abuse movement restored and checked field by field against the original' },
+  { tick: 60, sector: 'airlock', caption: 'A new 3D game, built from Abuse research', sub: 'Abuse movement is verified in the Physics Lab; this game\'s 60 Hz movement is new design' },
   { tick: 260, sector: 'shaft', caption: 'Six sectors, one connected map', sub: 'Central Shaft: every route in the facility passes through here' },
   { tick: 600, sector: 'mines', caption: 'Hazards that read before they hit', sub: 'Crushers, vents and hive nests all telegraph', view: 'modern' },
   { tick: 2150, sector: 'biolabs', caption: 'Locks that need the right weapon', sub: 'Pulse, Scattergun, Grenade and Rail open different doors' },

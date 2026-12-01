@@ -2,11 +2,14 @@
 
 ![REANIMATOR title screen](public/og-image.png)
 
-**A 3D side-view sci-fi metroidvania that runs in your browser, built on movement physics restored from the 1996 DOS game *Abuse*.**
+**A new 3D side-view sci-fi metroidvania that runs in your browser, plus a Physics Lab that checks restored movement code from the 1996 DOS game *Abuse* against recordings of the original.**
+
+Two separate parts: the **Physics Lab** (restoration, verified against the original run logs) and the **3D game** (new design that started from that research and uses its own 60 Hz movement). Who it is for: players of run-and-gun / metroidvania games, and people interested in how a 1996 game's movement can be rebuilt and checked rather than just imitated.
 
 - **Play live:** https://dlr55kf9v2hn7.cloudfront.net (desktop WebGL2 browser)
 - **Trailer:** https://youtu.be/TvyT1M4yLzY
 - **Guides:** [Judges' guide](docs/JUDGES.md) · [Kiro usage](docs/KIRO_USAGE.md)
+- **Judges, 2 minutes:** open the live app, press **Play** (move `A`/`D`, jump `W`/`Space`, aim and fire with the mouse), then open **Extras > Physics lab** and tick **Demo mutation** to see the check fail.
 
 You wake in a sealed cryo station. Something below keeps the reactor burning. Reach the core, break it, and get out. Then take the Foundry Line and the Reactor Spire.
 
@@ -17,7 +20,7 @@ You wake in a sealed cryo station. Something below keeps the reactor burning. Re
 - **Six weapons** (Pulse, Scattergun, Grenade, Rail-Cannon, Flamer, Rocket), a dash with brief invulnerability, a melee counter and a scan pulse.
 - **Per-stage sound.** Music, ambience and effects are synthesised at runtime. Each stage re-voices the sector themes: the Foundry is lower and slower with anvil hits, the Spire is colder and brighter with glassy arpeggios.
 - **Classic View** (press `V`): a 320x200, 256-colour dithered look with an optional CRT filter.
-- **Physics lab** (Extras menu): the original *Abuse* movement log and this engine's replay side by side, with a mutation mode that shows the check failing when one constant changes.
+- **Physics lab** (Extras menu): the original *Abuse* movement log next to a replay of the restored `motion.ts` (not the 3D game's own movement), with a mutation mode that shows the check failing when one constant changes.
 - Assist options, reduce flashing, gore level, three difficulties and a skippable tutorial you can replay.
 
 ## Screenshots
@@ -53,9 +56,9 @@ You wake in a sealed cryo station. Something below keeps the reactor burning. Re
 
 ## The Abuse restoration, and what it covers
 
-The project started as a reverse-engineering exercise on the *Abuse* DOS shareware 1.05 binary. The player movement physics (run, jump, gravity, wall contact) were rebuilt in `src/engine/motion.ts` from binary analysis, the game's Lisp scripts and recorded runs of the original. The engine replays three development scenarios and one sealed holdout scenario with an exact match on all 11 measured fields per frame. The 15 Hz tick is a design value; the original tick rate was not measured.
+The project started as a reverse-engineering exercise on the *Abuse* DOS shareware 1.05 binary. The player movement physics (run, jump, gravity, wall contact) were rebuilt in `src/engine/motion.ts` from binary analysis, the game's Lisp scripts and recorded runs of the original. The restored engine replays three development scenarios (S1, S2, S3) and one sealed holdout scenario (M05) with an exact match on all 11 measured fields at every logged tick (zero tolerance). The 15 Hz tick is a design value; the original tick rate was not measured.
 
-That is the whole scope of the restoration. The 3D game is new design: the levels, enemies, weapons, bosses, art, music and the 60 Hz 3D movement in `src/engine/motion3d.ts` are original work. No *Abuse* code, data or assets ship in the build, and a release check (`tools/release/check-dist.ts`) fails the build if any do. The verification rules are in [docs/reference/VERIFICATION_CONTRACT.md](docs/reference/VERIFICATION_CONTRACT.md).
+That is the whole scope of the restoration, and it is exercised by the Physics Lab (`src/ui/lab.ts`, `tools/reference/scenario.ts`, `src/engine/motion.ts`). The 3D game does not run `motion.ts`: it runs `src/game3d/world3d.ts` on `src/engine/motion3d.ts`, a separate 60 Hz capsule movement system written for this game after studying the original's movement rules, and it is not compared against any original log. The 3D game is new design: the levels, enemies, weapons, bosses, art, music and the 60 Hz 3D movement in `src/engine/motion3d.ts` are original work. No *Abuse* code, data or assets ship in the build, and a release check (`tools/release/check-dist.ts`) fails the build if any do. The verification rules are in [docs/reference/VERIFICATION_CONTRACT.md](docs/reference/VERIFICATION_CONTRACT.md).
 
 ## System requirements
 
