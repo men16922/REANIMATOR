@@ -92,4 +92,4 @@ Owner-only actions before **2026-12-05 07:00 KST**:
 
 ## 8. Tooling note
 
-The sealed-file guard hook greps the whole tool payload, so any document that merely mentions a sealed path is blocked (false positive hit while writing this file). It should match only the target path. Not changed here.
+The sealed-file guard hook greps the whole tool payload, so any document that merely mentions a sealed path is blocked (false positive hit while writing this file). It now checks only the target path. Checked by hand with sample payloads: a sealed target exits 2; a sibling engine file and a document that only mentions a sealed path exit 0. No in-Kiro trigger recorded yet.

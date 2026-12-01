@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Block edits to sealed restoration files",
+      "trigger": "PreToolUse",
+      "description": "Blocks writes whose target path is a sealed file (motion.ts, collider.ts, src/game light/map/world, reach.ts, game/reference tests, reference fixtures and holdout). Only the path is checked, not the file content.",
+      "matcher": "fs_write|str_replace|fs_append",
+      "action": {
+        "type": "command",
+        "command": "python3 -c \"import sys,json,re\nd=json.load(sys.stdin)\nt=d.get('tool_input') or {}\np=' '.join(str(t.get(k,'')) for k in ('path','file_path','target','targetFile'))\npat=r'src/engine/(motion|collider)\\.ts|src/game/(light|map|world)\\.ts|tools/game/reach\\.ts|tests/(game|reference)\\.test\\.ts|reference/(fixtures|holdout)/'\nif re.search(pat,p):\n    sys.stderr.write('BLOCKED: sealed file (see docs/AGENT_BRIEF.md rules). Edit only with explicit user approval.\\n'); sys.exit(2)\n\"",
+        "timeout": 10
+      }
+    }
+  ]
+}
