@@ -6,7 +6,7 @@
 
 Two separate parts: the **Physics Lab** (restoration, verified against the original run logs) and the **3D game** (new design that started from that research and uses its own 60 Hz movement). Who it is for: players of run-and-gun / metroidvania games, and people interested in how a 1996 game's movement can be rebuilt and checked rather than just imitated.
 
-- **Play live:** https://dlr55kf9v2hn7.cloudfront.net (desktop WebGL2 browser)
+- **Play live:** https://dlr55kf9v2hn7.cloudfront.net (desktop WebGL2 browser; phones get touch controls in landscape)
 - **Trailer:** https://youtu.be/TvyT1M4yLzY
 - **Guides:** [Judges' guide](docs/JUDGES.md) · [Kiro usage](docs/KIRO_USAGE.md)
 - **Judges, 2 minutes:** open the live app, press **Play** (move `A`/`D`, jump `W`/`Space`, aim and fire with the mouse), then open **Extras > Physics lab** and tick **Demo mutation** to see the check fail.
@@ -63,6 +63,8 @@ That is the whole scope of the restoration, and it is exercised by the Physics L
 ## System requirements
 
 A desktop browser with WebGL2 (current Chrome, Edge, Firefox or Safari), a keyboard and mouse (or gamepad), and a GPU from the last ten years.
+
+**Phones and tablets:** open the same URL in the mobile browser and hold the device in landscape. On-screen touch controls appear automatically: the left stick runs (push up to jump, down to drop), the right stick aims and fires, plus JUMP, DASH, CTR, USE, WPN, SCAN and LIGHT buttons. Tested so far only in emulated touch mode and an Android emulator, not on a physical phone. An optional Android/iOS WebView wrapper of the same web build is in [`mobile/`](mobile/README.md).
 
 ## Run from source
 

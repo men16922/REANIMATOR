@@ -2,6 +2,10 @@
 
 최종 갱신: 2026-11-29 심사 기준 점검(훅 이식성·테스트 수 768, 로컬 커밋 062172f) · 그 전 2026-11-22 Bonus Blog Prize 한영 아티클 발행·Devpost 등록 완료 · 그 전 잔여 기술/검증 완료 및 CloudFront 재배포(`0201384cec3e462eed79d3dbc74f692a`) · 그 전 2026-11-21 Kiroween 2026 Devpost 제출 완료(`https://devpost.com/software/reanimator`) · 그 전 2026-11-21 R28+BGM/트레일러 재제작 · 그 전 2026-11-17 R27(AWS 배포·tidy·제출 준비) · 이전 R20~R25 상세는 [archive/STATUS_R15_R25.md](archive/STATUS_R15_R25.md) · 2026-11-16 · R15 터레인 킷, R16 릴리스 1.0.0, Abuse 관찰(HEAD `eef01b6`, 푸시 없음) · 그 전: 2026-11-15 R14 통합(HEAD `f740169`) · R13 통합 · R9–R11 세션 마감(HEAD `3c8e7a0`). 이전 상세판: [archive/STATUS_through_R3.md](archive/STATUS_through_R3.md).
 
+## 2026-12-01 모바일 터치·WebView
+
+`src/ui/touch.ts` 트윈스틱 터치 패드(터치 기기에서만 표시, 데스크톱 변화 없음 확인), Play 시 전체화면·가로 요청, 세로 시 회전 안내·자동 일시정지. `mobile/` Capacitor 9 WebView 셸(Android `sensorLandscape`·몰입 모드, iOS 가로 전용). 검증: `make check` 768/768, Chrome 강제 터치 모드(이동·점프·사격·일시정지), Android API 36 에뮬레이터에서 APK 가로 실행·스틱 이동 확인(`docs/evidence/mobile/`). 미검증: 실제 폰, iOS 빌드, 조작감·성능.
+
 ## 2026-12-01 범위 문구 정정
 
 Lab(`motion.ts`, 복원·검증)과 3D 본편(`motion3d.ts`, 신규 설계)을 구분하도록 README·`index.html`·reel/demo 캡션·JUDGES·DEVPOST·트레일러 카드를 정정. `make check` exit 0(768/768, dist-guard 56 files 20,781,238 B). 브라우저는 AI 에이전트(Playwright)만, 사람 플레이 미실시. 상세 [SUBMISSION_REVIEW_2026-12-01](SUBMISSION_REVIEW_2026-12-01.md). 2026-12-01 푸시(`c8e8edc`)와 CloudFront 재배포·무효화(`IKO3KQO6PX4P9IN7AAK0BW1A8`) 완료, 라이브 `index.html` MD5 `768717e7b9b49e99d8c786871c80bffd` = 로컬 `dist/`. Devpost 태그라인·본문·Lab 사진 캡션 수정 후 공개 페이지에서 확인(옛 문구 'frame-exact'·'frame by frame'·'766 unit tests'·'On top of that physics' 0건, 제출 상태와 영상 임베드 유지). 수정 전 원본은 `docs/evidence/devpost_before_2026-12-01.json`. YouTube 영상은 교체하지 않음(설명란 수정은 사용자).
